@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-krypt-status="translucent">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Phantom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- krypt:phone:start -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Phantom">
+<meta name="theme-color" content="#AB9FF2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/phantom-wallet-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icons/phantom-wallet-512.png">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/phone.css">
+<!-- krypt:phone:end -->
+</head>
+<body>
+
+<div class="phone" id="phone">
+
+  <div class="app-main">
+    <div class="statusbar">
+      <span>19:39 <span style="opacity:.85">&#9790;</span></span>
+      <span class="right">
+        <span class="signal"><b></b><b></b><b></b><b></b></span>
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M9 3C11.5 3 13.8 4 15.5 5.6M9 7C10.4 7 11.7 7.6 12.7 8.5M4.3 5.6C6 4 8.3 3 9 3M6.3 8.5C7.3 7.6 8 7.4 9 7.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="11" r="1.2" fill="#fff"/></svg>
+        <span class="battery"><i></i></span>
+      </span>
+    </div>
+
+    <div class="topnav">
+      <button class="emo tap js-emoji" id="openDrawer" aria-label="Open menu"></button>
+      <div class="pills" id="pills">
+        <div class="pill active" data-view="home">Home</div>
+        <div class="pill" data-view="trade">Trade</div>
+        <div class="pill" data-view="predict">Predict</div>
+        <div class="pill" data-view="explore">Explore</div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen">
+      <div class="ptr" id="ptr">
+        <span class="ios-spin"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+
+      <!-- HOME -->
+      <div class="view active" id="view-home">
+        <div class="account">
+          <span class="js-name">Main</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#8a8a8e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="balance"><span class="cur js-cur">$</span><span id="balance">0.00</span></div>
+        <div class="change">
+          <span class="abs" id="changeAbs"></span>
+          <span class="pct" id="changePct"></span>
+        </div>
+        <div class="card-cash">
+          <div class="left">
+            <div class="cash-ico"><svg viewBox="0 0 44 44" width="40" height="40" fill="none"><rect x="5" y="13" width="34" height="18" rx="4.5" stroke="#9a9a9e" stroke-width="2.4"/><circle cx="22" cy="22" r="4.6" stroke="#9a9a9e" stroke-width="2.4"/><path d="M9 16.5v11M35 16.5v11" stroke="#9a9a9e" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+            <span>Cash</span>
+          </div>
+          <div class="amt"><span class="cur js-cur">$</span><span id="cashVal">0.00</span></div>
+        </div>
+
+        <div class="tokens-head">Tokens
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div id="tokenList"></div>
+
+        <div class="sec-head">Perps
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="hcarousel" id="perpList"></div>
+
+        <div class="sec-head">Predictions
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="hcarousel" id="predList"></div>
+
+        <div class="sec-head">Watchlist
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="watch-card">
+          <div class="wic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ab9ff2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-9.3-8.3C1 8.5 2.5 5 6 5c2 0 3 1.2 4 2.6C11 6.2 12 5 14 5c3.5 0 5 3.5 3.3 6.7C19 15.7 12 20 12 20z"/></svg></div>
+          <div class="mid"><div class="wt">Track what matters</div><div class="ws">Find assets or lists to follow</div></div>
+        </div>
+
+        <h3 class="home-h2">Explore</h3>
+        <div class="explore-item">
+          <div class="eic"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M7 8.5a3.5 3.5 0 1 0 0 7c2.2 0 3.4-3.5 5-3.5s2.8 3.5 5 3.5a3.5 3.5 0 1 0 0-7c-2.2 0-3.4 3.5-5 3.5s-2.8-3.5-5-3.5z" fill="none" stroke="#ab9ff2" stroke-width="2"/></svg></div>
+          <div class="mid"><div class="et">Perps</div><div class="es">Long or short 100s of markets</div></div>
+        </div>
+        <div class="explore-item">
+          <div class="eic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ab9ff2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6.2"/><path d="M6 18.5h12"/><path d="M9.5 8.2l1.2 1.2"/></svg></div>
+          <div class="mid"><div class="et">Predictions</div><div class="es">Trade on sports, crypto, and more</div></div>
+        </div>
+        <div class="explore-item">
+          <div class="eic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ab9ff2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l5-5 3 3 6-7"/><circle cx="4" cy="15" r="1.1" fill="#ab9ff2" stroke="none"/><circle cx="9" cy="10" r="1.1" fill="#ab9ff2" stroke="none"/><circle cx="12" cy="13" r="1.1" fill="#ab9ff2" stroke="none"/><circle cx="18" cy="6" r="1.1" fill="#ab9ff2" stroke="none"/></svg></div>
+          <div class="mid"><div class="et">Stocks</div><div class="es">Invest in top tokenized stocks</div></div>
+        </div>
+
+        <h3 class="home-h2">Support</h3>
+        <div class="support-link">Chat with us
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="disclosures">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8a8a8e" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1" fill="#8a8a8e" stroke="none"/></svg>
+          View Disclosures
+        </div>
+      </div>
+
+      <!-- TRADE / SWAP -->
+      <div class="view" id="view-trade">
+        <h2 class="view-title">Swap</h2>
+        <div class="swap-card">
+          <div class="swap-row">
+            <div class="swap-left">
+              <div class="swap-label">You pay</div>
+              <input class="swap-amt" id="swapPayAmt" inputmode="decimal" placeholder="0" autocomplete="off">
+              <div class="swap-usd" id="swapPayUsd">~ $0.00</div>
+            </div>
+            <button class="swap-token" data-picker="pay" type="button">
+              <span class="ico" id="swapPayIco"></span>
+              <span id="swapPaySym">SOL</span>
+              <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <button class="swap-arrow" id="swapFlip" type="button" aria-label="Swap sides">&#8645;</button>
+          <div class="swap-row">
+            <div class="swap-left">
+              <div class="swap-label">You receive</div>
+              <input class="swap-amt" id="swapRecvAmt" inputmode="decimal" placeholder="0" autocomplete="off">
+              <div class="swap-usd" id="swapRecvUsd">~ $0.00</div>
+            </div>
+            <button class="swap-token" data-picker="receive" type="button">
+              <span class="ico" id="swapRecvIco"></span>
+              <span id="swapRecvSym">Cash</span>
+              <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="swap-meta"><span>Rate</span><b id="swapRate">&mdash;</b></div>
+        <div class="swap-meta"><span>Network fee</span><b>$0.001</b></div>
+        <div class="swap-meta"><span>Provider</span><b>Phantom Swaps</b></div>
+        <button class="primary-btn" id="swapReview">Review Order</button>
+      </div>
+
+      <!-- PREDICT -->
+      <div class="view" id="view-predict">
+        <h2 class="view-title">Predict</h2>
+        <div id="marketList"></div>
+      </div>
+
+      <!-- EXPLORE -->
+      <div class="view" id="view-explore">
+        <h2 class="view-title">Explore</h2>
+        <div class="chiprow">
+          <div class="chip2 on">Trending</div><div class="chip2">Gainers</div><div class="chip2">Losers</div><div class="chip2">New</div>
+        </div>
+        <div id="trendList"></div>
+      </div>
+    </div>
+
+    <div class="searchbar" id="searchbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#8a8a8e" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="#8a8a8e" stroke-width="2" stroke-linecap="round"/></svg>
+        Search Phantom
+      </div>
+      <button class="fab" id="fab" aria-label="Actions"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="#241a44" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+
+    <!-- FAB action menu -->
+    <div class="fab-veil" id="fabVeil">
+      <div class="fab-actions">
+        <button class="fab-act" data-action="send"><span class="lbl">Send</span><span class="fic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#241a44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span></button>
+        <button class="fab-act" data-action="receive"><span class="lbl">Receive</span><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="#241a44"><circle cx="8" cy="8" r="2.4"/><circle cx="16" cy="8" r="2.4"/><circle cx="8" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/></svg></span></button>
+        <button class="fab-act" data-action="cash"><span class="lbl">Add Cash</span><span class="fic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#241a44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.6 9a2.6 2.6 0 0 0-2.6-1.5c-1.4 0-2.6.8-2.6 2s1.2 1.8 2.6 2 2.6.8 2.6 2-1.2 2-2.6 2A2.6 2.6 0 0 1 9.4 15"/><path d="M12 6v12"/></svg></span></button>
+        <button class="fab-act" data-action="trade"><span class="lbl">Trade</span><span class="fic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#241a44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l4 4-4 4"/><path d="M20 8H9a4 4 0 0 0-4 4"/><path d="M8 20l-4-4 4-4"/><path d="M4 16h11a4 4 0 0 0 4-4"/></svg></span></button>
+        <button class="fab-close" id="fabClose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SEND FLOW OVERLAY
+         Select Token → To Address → Enter Amount → Summary →
+         Sending → Sent. Wired up in assets/send.js.
+         ============================================================ -->
+    <section class="send-sheet" id="sendSheet">
+
+      <!-- 1. Select Token -->
+      <div class="send-page active" data-page="select">
+        <div class="send-topbar">
+          <button class="send-close" data-send-close aria-label="Close">&#10005;</button>
+          <span class="send-title">Select Token</span>
+          <span style="width:24px"></span>
+        </div>
+        <div class="send-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+          <input id="sendSearch" placeholder="Search" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="send-tokens" id="sendTokenList"></div>
+      </div>
+
+      <!-- 2. To Address -->
+      <div class="send-page" data-page="address">
+        <div class="send-topbar">
+          <button class="send-back" data-send-back="select"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="addrTitle">SOL</span></button>
+          <span></span>
+          <button class="send-next" id="addrNext" type="button">Next</button>
+        </div>
+        <div class="addr-wrap">
+          <div class="addr-row">
+            <span class="addr-prefix">To:</span>
+            <input class="addr-input" id="addrInput" type="text" placeholder="username or address" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+          <div class="addr-err" id="addrErr"></div>
+        </div>
+      </div>
+
+      <!-- 3. Enter Amount -->
+      <div class="send-page" data-page="amount">
+        <div class="send-topbar">
+          <button class="send-back" data-send-back="address"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Enter Amount</span></button>
+          <span></span>
+          <button class="send-next" id="amtNext" type="button">Next</button>
+        </div>
+        <div class="amount-to-row">
+          <span id="amtTo">To: <b></b></span>
+          <button class="amount-edit" data-send-back="address" aria-label="Edit address"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M14.5 5.5l4 4"/></svg></button>
+        </div>
+        <div class="amount-mid">
+          <div class="amount-big" id="amtDisplay">
+            <input class="amount-input" id="amtInput" type="text" inputmode="decimal" pattern="[0-9]*\.?[0-9]*" value="0" size="1" autocomplete="off">
+            <span class="sym" id="amtSym">SOL</span>
+            <button class="amount-swap" id="amtSwap" type="button" aria-label="Swap currency"><svg viewBox="0 0 24 24"><path d="M7 4v14M4 15l3 3 3-3M17 20V6M14 9l3-3 3 3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="amount-usd" id="amtUsd">~$0.00</div>
+        </div>
+        <div class="amount-bottom">
+          <div>
+            <div class="amount-lbl">Available To Send</div>
+            <b id="amtAvail">0 SOL</b>
+          </div>
+          <button class="amount-max" id="amtMax" type="button">Max</button>
+        </div>
+      </div>
+
+      <!-- 4. Summary -->
+      <div class="send-page" data-page="summary">
+        <div class="send-topbar">
+          <button class="send-back" data-send-back="amount"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Summary</span></button>
+          <span></span>
+          <span style="width:24px"></span>
+        </div>
+        <div class="sum-mid">
+          <div class="sum-icon"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+          <div class="sum-amt" id="sumAmt">0 SOL</div>
+          <div class="sum-usd" id="sumUsd">~$0.00</div>
+          <div class="sum-card">
+            <div class="sum-row"><span class="k">To</span><span class="v" id="sumTo"></span></div>
+            <div class="sum-row"><span class="k">Network</span><span class="v" id="sumNet">Solana</span></div>
+            <div class="sum-row"><span class="k">Network fee</span><span class="v">&lt; $0.01</span></div>
+          </div>
+          <button class="sum-send" id="sumSend" type="button">Send</button>
+        </div>
+      </div>
+
+      <!-- 5. Sending -->
+      <div class="send-page" data-page="sending">
+        <div class="send-topbar"><span></span><span></span><span></span></div>
+        <div class="status-wrap">
+          <div class="status-icon"><div class="dot-wave"><i></i><i></i><i></i></div></div>
+          <div class="status-title">Sending...</div>
+          <div class="status-sub" id="sendingTo"></div>
+          <button class="status-view" type="button">View transaction</button>
+          <button class="status-close" data-send-close type="button">Close</button>
+        </div>
+      </div>
+
+      <!-- 6. Sent -->
+      <div class="send-page" data-page="sent">
+        <div class="send-topbar"><span></span><span></span><span></span></div>
+        <div class="status-wrap">
+          <div class="status-icon"><div class="check-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+          <div class="status-title">Sent!</div>
+          <div class="status-sub" id="sentTo"></div>
+          <button class="status-view" type="button">View transaction</button>
+          <button class="status-close" data-send-close type="button">Close</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         TOKEN DETAIL SHEET — opens when a token on the home screen
+         is tapped. Live chart, timeframes, position, market cap,
+         Trade CTA. Wired up in assets/token.js.
+         ============================================================ -->
+    <section class="token-sheet" id="tokenSheet">
+      <div class="tk-top">
+        <button class="tk-icon-btn" data-tk-close type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="tk-btns">
+          <button class="tk-icon-btn" type="button" aria-label="Favorite"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9.3-8.3C1 8.5 2.5 5 6 5c2 0 3 1.2 4 2.6C11 6.2 12 5 14 5c3.5 0 5 3.5 3.3 6.7C19 15.7 12 20 12 20z"/></svg></button>
+          <button class="tk-icon-btn" type="button" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 20h14"/></svg></button>
+        </div>
+      </div>
+      <div class="tk-scroll">
+        <div class="tk-header">
+          <div class="tk-brand">
+            <span id="tkIcon"></span>
+          </div>
+          <div class="tk-name"><span id="tkName">Token</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="tk-price" id="tkPrice">$0.00</div>
+          <div class="tk-change up" id="tkChange"></div>
+        </div>
+        <div class="tk-chart-wrap" id="tkChartWrap">
+          <div class="tk-scrub-label" id="tkScrubLabel"></div>
+          <svg id="tkChart" viewBox="0 0 400 260" preserveAspectRatio="none"></svg>
+          <div class="tk-chart-loading" id="tkChartLoading" style="display:none;">
+            <span class="ios-spin"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="tk-chart-empty" id="tkChartEmpty" style="display:none;">Chart data unavailable for this token.</div>
+        </div>
+        <div class="tk-pills" id="tkPills">
+          <button class="tk-pill live" data-tf="live">LIVE</button>
+          <button class="tk-pill" data-tf="1d">1D</button>
+          <button class="tk-pill on" data-tf="1w">1W</button>
+          <button class="tk-pill" data-tf="1m">1M</button>
+          <button class="tk-pill" data-tf="1y">1Y</button>
+          <button class="tk-pill" data-tf="all">ALL</button>
+          <button class="tk-adj" type="button" aria-label="Adjust"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><path d="M7 9.5V20M7 4V3"/><circle cx="17" cy="16" r="2.5"/><path d="M17 13.5V4M17 18.5V21"/></svg></button>
+        </div>
+        <h3 class="tk-section">Your Positions</h3>
+        <button class="tk-pos" id="tkPos" type="button">
+          <span class="ico" id="tkPosIco"></span>
+          <div class="mid">
+            <div class="name"><span id="tkPosSym">ETH</span><span class="sub" id="tkPosName">Ethereum</span></div>
+            <div class="qty" id="tkPosQty">0</div>
+          </div>
+          <div class="rt">
+            <div class="val" id="tkPosVal">$0.00</div>
+            <div class="delta up" id="tkPosDelta">+$0.00</div>
+          </div>
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="tk-chat">
+          <div class="lh">Live Chat <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="rh" id="tkChatHere">5 here</div>
+        </div>
+      </div>
+      <div class="tk-bottom">
+        <div class="tk-cap" id="tkCap">&mdash;</div>
+        <button class="tk-trade" id="tkTrade" type="button">Trade</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOKEN PICKER — shared by the Swap view (You Pay / You Receive).
+         Wired up in assets/trade.js.
+         ============================================================ -->
+    <section class="swap-picker" id="swapPicker">
+      <div class="picker-top">
+        <button class="picker-x" data-picker-close type="button" aria-label="Close">&#10005;</button>
+        <span class="picker-title" id="pickerTitle">You Pay</span>
+      </div>
+      <div class="picker-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+        <input id="pickerSearch" placeholder="Search" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="picker-chips" id="pickerChips"></div>
+      <div class="picker-list" id="pickerList"></div>
+    </section>
+  </div><!-- /app-main -->
+
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-top">
+      <div class="emo js-emoji"></div>
+      <button class="icon-btn" aria-label="Copy address">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      </button>
+    </div>
+    <div class="drawer-user js-username">@sample</div>
+    <button class="drawer-acct">
+      <div class="emo sm js-emoji"></div>
+      <span class="js-name">Main</span>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#8a8a8e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <nav class="drawer-nav">
+      <button class="dnav" data-nav="profile"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4.5-6 7.5-6s6.5 2 7.5 6"/></svg>Profile</button>
+      <button class="dnav"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Chats</button>
+      <button class="dnav"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-9.3-8.3C1 8.5 2.5 5 6 5c2 0 3 1.2 4 2.6C11 6.2 12 5 14 5c3.5 0 5 3.5 3.3 6.7C19 15.7 12 20 12 20z"/></svg>Watchlist</button>
+      <button class="dnav"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.2"/></svg>History</button>
+    </nav>
+    <div class="drawer-bottom">
+      <button class="dnav"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.3l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2.2-1.3L14 2h-4l-.3 2.7a7 7 0 0 0-2.2 1.3l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .9.1 1.3l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2.2 1.3L10 22h4l.3-2.7a7 7 0 0 0 2.2-1.3l2.4 1 2-3.4-2-1.6c.1-.4.1-.9.1-1.3z"/></svg>Settings</button>
+      <button class="dnav" id="openSettings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.5 1.5c0 1.7-2.5 2-2.5 3.5"/><circle cx="12" cy="17.5" r="0.6" fill="currentColor"/></svg>Help &amp; Support</button>
+    </div>
+  </aside>
+
+  <section class="sheet" id="profileSheet">
+    <div class="sheet-grab"></div>
+    <div class="prof-head">
+      <button class="icon-btn" data-close="profile" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="handle js-username">@sample</span>
+    </div>
+    <div class="prof-top">
+      <div class="emo lg js-emoji"></div>
+      <div class="prof-stats">
+        <div><div class="pk">Trade Volume</div><div class="pv">$0.00</div></div>
+        <div><div class="pk">Followers</div><div class="pv">0</div></div>
+        <div><div class="pk">Following</div><div class="pv">0</div></div>
+      </div>
+    </div>
+    <div class="prof-bio js-bio"></div>
+    <div class="prof-actions">
+      <button class="prof-btn" data-nav="manage">Manage Profile</button>
+      <button class="prof-btn">Share Profile</button>
+    </div>
+    <h3 class="prof-section">Recent Activity</h3>
+    <div class="prof-activity"></div>
+  </section>
+
+  <section class="sheet slide" id="manageSheet">
+    <div class="mng-head">
+      <button class="icon-btn" data-close="manage" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <span class="title">Manage Profile</span>
+    </div>
+    <div class="mng-avatar">
+      <div class="emo lg js-emoji"></div>
+      <button class="pencil-badge" id="editEmoji" aria-label="Edit emoji"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M14.5 5.5l4 4"/></svg></button>
+    </div>
+    <div class="mng-label">About</div>
+    <div class="mng-group">
+      <div class="mng-row" data-open="settings"><span class="k">Username</span><span class="v"><span class="val js-username">@sample</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="mng-row" data-open="settings"><span class="k">Bio</span><span class="v"><span class="val js-bio"></span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="mng-row"><span class="k">Connect your X account</span><span class="v"><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+    <div class="mng-label">Manage</div>
+    <div class="mng-group">
+      <div class="mng-row"><span class="k">Followers</span><span class="v"><span class="val">0</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="mng-row"><span class="k">Auth Factors</span><span class="v"><span class="val">1</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="mng-row"><span class="k">Privacy</span><span class="v"><span class="val">&#127760; Public</span><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+  </section>
+
+  <!-- Settings sheet (hidden editor) -->
+  <div class="veil" id="settingsVeil">
+    <div class="settings-card">
+      <div class="settings-top"><h3>Settings</h3><button class="settings-x" data-close="settings" aria-label="Close">&#10005;</button></div>
+      <div class="settings-body">
+        <div class="s-label">Profile</div>
+        <div class="s-row"><span class="s-k">Emoji</span><button class="emoji-chip" id="emojiChip" type="button"></button></div>
+        <div class="s-row"><span class="s-k">@</span><input class="s-in" id="setUsername" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sample"></div>
+        <div class="s-row"><span class="s-k">Name</span><input class="s-in" id="setName" autocomplete="off" placeholder="Main"></div>
+
+        <div class="s-label">Currency</div>
+        <div class="s-row"><span class="s-k">Display</span>
+          <select class="s-in" id="setCurrency">
+            <option value="USD">$ USD</option><option value="EUR">&#8364; EUR</option><option value="GBP">&#163; GBP</option>
+            <option value="JPY">&#165; JPY</option><option value="AUD">A$ AUD</option><option value="CAD">C$ CAD</option>
+          </select>
+        </div>
+
+        <div class="s-label">Balance</div>
+        <div class="s-row"><span class="s-k">Cash</span><input class="s-in" id="setCash" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div class="s-row"><span class="s-k">Show</span><label class="switch"><input type="checkbox" id="setVisible"><span class="track"></span></label><span style="color:var(--muted);font-weight:600">Visible</span></div>
+
+        <div class="s-label">Tokens &amp; Amounts</div>
+        <div id="setTokens"></div>
+
+        <div class="s-label">Custom Tokens (Solana)</div>
+        <div class="s-add"><input class="s-in" id="addSol" placeholder="Add token by contract address" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="s-add-btn" data-add="solana" type="button">Add</button></div>
+
+        <div class="s-label">Custom Tokens (Ethereum)</div>
+        <div class="s-add"><input class="s-in" id="addEth" placeholder="Add ETH token by contract address" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="s-add-btn" data-add="ethereum" type="button">Add</button></div>
+
+        <div class="s-label">Auto Balance on Refresh</div>
+        <div class="s-row"><span class="s-k">Token</span><select class="s-in" id="autoTokenSel"></select></div>
+        <div class="s-row"><span class="s-k" id="autoSymLabel">+</span><input class="s-in" id="autoAmt" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+        <div class="s-row"><span class="s-k">Every</span><input class="s-in" id="autoEvery" inputmode="numeric" placeholder="1" autocomplete="off"><span class="s-k-suffix">refresh(es)</span></div>
+        <div class="s-auto-progress">Progress<b id="autoProgress">0 / 1</b></div>
+        <button class="s-auto-reset" id="autoReset" type="button">Reset Counter &amp; Clear</button>
+
+        <div class="s-label">CoinGecko API</div>
+        <div class="s-row"><span class="s-k">Key</span><input class="s-in" id="setKey" placeholder="Optional — lifts rate limits" autocomplete="off" spellcheck="false"></div>
+
+        <button class="s-reset" id="setReset" type="button">Reset to defaults</button>
+        <button class="s-save" id="setSave" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="veil center" id="emojiVeil">
+    <div class="emoji-card">
+      <div class="emoji-head"><h3>Choose emoji</h3><button class="settings-x" data-close="emoji" aria-label="Close">&#10005;</button></div>
+      <input class="s-in" id="emojiInput" placeholder="Type or paste any emoji" maxlength="12" autocomplete="off">
+      <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="assets/app.js"></script>
+<script src="assets/send.js"></script>
+<script src="assets/trade.js"></script>
+<script src="assets/token.js"></script>
+</body>
+</html>
